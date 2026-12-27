@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>fetch 123rf.com</title>
+<pre id="out">Завантаження…</pre>
+<script>
+	const out = document.getElementById('out');
+	fetch('/api/fetch')
+		.then(async (r) => {
+			out.textContent = `HTTP ${r.status}\n\n${await r.text()}`;
+		})
+		.catch((e) => {
+			out.textContent = 'Помилка: ' + e.message;
+		});
+</script>
